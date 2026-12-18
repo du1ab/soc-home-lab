@@ -1,0 +1,12 @@
+# Changes made in /etc/suricata/suricata.yaml on the Pi
+
+vars:
+  address-groups:
+    HOME_NET: "[10.0.0.0/24]"     # was "[192.168.0.0/16,10.0.0.0/8,172.16.0.0/12]"
+
+af-packet:
+  - interface: eth0               # the Pi is on wired Ethernet
+
+default-rule-path: /var/lib/suricata/rules   # where suricata-update saves the rules
+rule-files:
+  - suricata.rules                # ET Open, 53,753 signatures loaded

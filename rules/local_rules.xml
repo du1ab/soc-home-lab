@@ -1,0 +1,23 @@
+<!-- Custom Wazuh rules: /var/ossec/etc/rules/local_rules.xml on the Wazuh manager -->
+<!-- Detect account and user discovery commands from Sysmon process-creation events (Event ID 1) -->
+
+<group name="local,sysmon,discovery,">
+  <rule id="100100" level="8">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\whoami\.exe$</field>
+    <description>Discovery: whoami run by $(win.eventdata.user)</description>
+    <mitre>
+      <id>T1033</id>
+    </mitre>
+  </rule>
+
+  <rule id="100101" level="8">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\net1?\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\buser\b</field>
+    <description>Discovery: net user run by $(win.eventdata.user)</description>
+    <mitre>
+      <id>T1087</id>
+    </mitre>
+  </rule>
+</group>
